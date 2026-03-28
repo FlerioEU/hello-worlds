@@ -1,0 +1,42 @@
+services:
+  shard-a:
+    image: mongo:7
+    container_name: shard-a
+    command: ["mongod", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27017:27017"
+    volumes:
+      - shard_a_data:/data/db
+
+  shard-b:
+    image: mongo:7
+    container_name: shard-b
+    command: ["mongod", "--bind_ip_all", "--port", "27017"]
+    ports:
+      - "27018:27017"
+    volumes:
+      - shard_b_data:/data/db
+
+  showcase:
+    build:
+      context: ./app
+    container_name: shard-showcase
+    environment:
+      - PORT=8080
+      - MONGO_SHARD_A_URI=mongodb://shard-a:27017
+      - MONGO_SHARD_B_URI=mongodb://shard-b:27017
+      - DB_NAME=showcase
+      - COLLECTION_NAME=docs
+      - INSERT_INTERVAL_MS=1500
+      - REBALANCE_INTERVAL_MS=12000
+      - INITIAL_SPLIT_POINT=500
+      - MAX_SHARD_KEY=1000
+    ports:
+      - "8080:8080"
+    depends_on:
+      - shard-a
+      - shard-b
+
+volumes:
+  shard_a_data:
+  shard_b_data:

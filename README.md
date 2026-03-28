@@ -20,4 +20,9 @@ A project written in go to get familiar with unit testing and benchmarking in go
 
 ### [mongo-golang](./mongo-golang)
 
-A project written in go. It is a small microservice with a simple "books" api which allows to perfrom CRUD operations on the mongo database. This project also uses the routing library [gin](https://pkg.go.dev/github.com/gin-gonic/gin) and implements some simple integration testing for those CRUD operations. 
+A project written in go. It is a small microservice with a simple "books" api which allows to perfrom CRUD operations on the mongo database. This project also uses the routing library [gin](https://pkg.go.dev/github.com/gin-gonic/gin) and implements some simple integration testing for those CRUD operations.
+
+
+### [mongodb-sharding-showcase](./mongodb-sharding-showcase)
+
+A didactic mongodb sharding showcase with two shard databases and a realtime web UI that visualizes how documents are split and moved between shards.
