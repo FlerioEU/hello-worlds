@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MongoDB Sharding Showcase</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <h1>MongoDB Sharding Showcase</h1>
+      <p class="hint">
+        Diese Demo zeigt einen vereinfachten Sharding-Flow ohne Replica Set. Dokumente werden anhand eines
+        <code>shardKey</code> auf zwei MongoDB-Instanzen verteilt und beim Split-Wechsel migriert.
+      </p>
+
+      <section class="cards">
+        <article class="card">
+          <h2>Shard A (&lt; split)</h2>
+          <p class="count" id="countA">0</p>
+        </article>
+        <article class="card">
+          <h2>Shard B (≥ split)</h2>
+          <p class="count" id="countB">0</p>
+        </article>
+        <article class="card">
+          <h2>Split Point</h2>
+          <p class="count" id="splitPoint">500</p>
+        </article>
+      </section>
+
+      <section>
+        <h2>Realtime Events</h2>
+        <ul id="events"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

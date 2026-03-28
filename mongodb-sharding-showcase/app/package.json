@@ -1,0 +1,14 @@
+{
+  "name": "mongodb-sharding-showcase",
+  "version": "1.0.0",
+  "description": "Realtime showcase for shard splitting and document movement",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "lint": "node --check server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongodb": "^6.8.0"
+  }
+}
